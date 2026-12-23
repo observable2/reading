@@ -33,7 +33,7 @@
 
     const { config } = await import("./data/config.js");
     // --- DEBUG configuration
-    // config.startPara = 2; // DEBUG: start at a later paragraph
+    // config.startField = 1; // DEBUG: start at the second ofld (needs spels recorded with their ofld)
     // config.running = false; // DEBUG
     var fieldElem = document.getElementById("field");
     var paraNum, paras, scores, spels;
@@ -57,7 +57,7 @@
         spel.style.opacity = 1;
       }
     }
-    // console.log(paras[config.startPara]); // DEBUG , paras, scores
+    // console.log(paras, scores); // DEBUG
     console.log("--- preprocessing done ---"); // DEBUG
     const { centerField } = await import("scoringthespeltair");
     centerField(fieldElem);

@@ -5,7 +5,7 @@ const lineHeight = 2.8;
 const linesPer = Math.floor(heightVw / lineHeight);
 const config = {
   ...defaultConfig,
-  startPara: 0,
+  startField: 0,
   // the weight custom.tmpl sets on #field (not defaultConfig's 400)
   fontWeight: 300,
   // undefined, or an array with one fadeWords value per paragraph
