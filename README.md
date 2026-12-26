@@ -49,3 +49,42 @@ Notes:
   "scoringthespeltair"` (the engine's `index.js`). A new engine export must be
   re-exported from `index.js`; a new engine file must also be added to `files`
   and `exports` in the engine's `package.json`.
+
+## Engine 0.21.0: not adopted here (2026-12-26)
+
+This project stays on engine **v0.20.0** on purpose. Engine v0.21.0 changes
+how the fade window works, and this piece is affected.
+
+**What this piece does.** `nbks/data/config.js` spreads `defaultConfig`, which
+has `fadeWords: 5` and no `fadeOut`, so the engine reads it as a fade window of
+five spels. The piece is one score of 91 items timed from `reading.m4a`.
+
+**What v0.20.0 does with it.** It times each fade from an *estimate* of reading
+time, which is shorter than the recorded durations. In a simulation (the
+engine's `play()` run in jsdom on this project's own `scores.json`, at 1/50
+speed, so the event order is checked, not the look or the sound) at most **two**
+spels showed at once, not five. The same simulation shows the title
+`reading_0` coming back: it is the first two items of the score, the second
+toggling it off after 3.4 s, but the stale fade timer of the first item toggled
+it on again, and the second's off again, so it was shown eight times over about
+one cycle.
+
+**What v0.21.0 does.** `fadeWords` is a count: up to five spels show, and the
+oldest fades as the next appears. In the same simulation at most **five** showed
+at once, `reading_0` showed once, and nothing was left showing at the end. A
+spel named twice (as `reading_0` is) now leaves the window when its second item
+toggles it off. The last five spels fade in turn at the end of the score. Every
+spel is still shown.
+
+**So, if you move to 0.21.0:**
+
+- The piece will look different: five words linger where two did. If the old
+  density was what you wanted, set `fadeWords: 2` (or 3) in `nbks/data/config.js`;
+  it is now exactly the number of words showing. `paraFadeWords` in that file
+  is still the way to give one value per score.
+- The title will no longer flash back on.
+- Follow "To bump to a new engine release" above (`bump.js v0.21.0`). The tag
+  must be pushed first.
+- Not seen yet: this in a real browser, or against the recording by ear.
+
+Co-implemented with Claude Sonnet 5.5.
